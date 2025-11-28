@@ -1,0 +1,826 @@
+/* Variables CSS pour une personnalisation facile */
+:root {
+    --admin-primary: #667eea;
+    --admin-secondary: #764ba2;
+    --admin-success: #28a745;
+    --admin-danger: #dc3545;
+    --admin-warning: #ffc107;
+    --admin-info: #17a2b8;
+    --admin-light: #f8f9fa;
+    --admin-dark: #495057;
+    --admin-white: #ffffff;
+    
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+    --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+    
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    --border-radius-sm: 6px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 15px;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sidebar {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-secondary) 100%);
+    min-height: 100vh;
+    padding: 0;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de brillance subtile sur la sidebar */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.1) 0%,
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.1) 100%
+    );
+    pointer-events: none;
+}
+
+.sidebar .nav-link {
+    color: var(--admin-white);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+/* Effet de glissement au survol */
+.sidebar .nav-link::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.15);
+    transition: left var(--transition-normal);
+}
+
+.sidebar .nav-link:hover::before {
+    left: 0;
+}
+
+.sidebar .nav-link:hover {
+    padding-left: 30px;
+    color: var(--admin-white);
+    text-decoration: none;
+}
+
+.sidebar .nav-link.active {
+    background-color: rgba(255,255,255,0.2);
+    border-left: 4px solid var(--admin-white);
+    box-shadow: inset var(--shadow-md);
+    font-weight: 600;
+}
+
+.sidebar .nav-link.active::before {
+    left: 0;
+}
+
+/* Icônes dans la sidebar */
+.sidebar .nav-link i {
+    font-size: 1.2rem;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar .nav-link:hover i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ============================================
+   CARTES DE STATISTIQUES
+   ============================================ */
+.stat-card {
+    border: none;
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    background: var(--admin-white);
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--admin-primary), var(--admin-secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card .card-body {
+    padding: 1.5rem;
+    position: relative;
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    opacity: 0.8;
+    transition: all var(--transition-normal);
+}
+
+.stat-card:hover i {
+    opacity: 1;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Variantes de couleurs pour les cartes */
+.stat-card.stat-card-primary {
+    border-top: 3px solid var(--admin-primary);
+}
+
+.stat-card.stat-card-success {
+    border-top: 3px solid var(--admin-success);
+}
+
+.stat-card.stat-card-danger {
+    border-top: 3px solid var(--admin-danger);
+}
+
+.stat-card.stat-card-warning {
+    border-top: 3px solid var(--admin-warning);
+}
+
+.stat-card.stat-card-info {
+    border-top: 3px solid var(--admin-info);
+}
+
+/* Titres des cartes */
+.stat-card h3, .stat-card h4 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    color: #6c757d;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   TABLEAUX
+   ============================================ */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--admin-dark);
+    background-color: var(--admin-light);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem;
+    transition: background-color var(--transition-fast);
+}
+
+.table tbody tr {
+    transition: all var(--transition-fast);
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.05);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transform: scale(1.01);
+}
+
+/* Effet de zebra moderne */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0,0,0,0.02);
+}
+
+/* ============================================
+   BOUTONS D'ACTION
+   ============================================ */
+.btn-action {
+    padding: 0.4rem 0.8rem;
+    margin: 0 0.2rem;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-fast);
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-action:active {
+    transform: translateY(0);
+}
+
+.btn-action i {
+    font-size: 1rem;
+}
+
+/* Variantes de boutons */
+.btn-action.btn-edit {
+    background-color: var(--admin-info);
+    color: white;
+}
+
+.btn-action.btn-edit:hover {
+    background-color: #138496;
+}
+
+.btn-action.btn-delete {
+    background-color: var(--admin-danger);
+    color: white;
+}
+
+.btn-action.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-action.btn-view {
+    background-color: var(--admin-success);
+    color: white;
+}
+
+.btn-action.btn-view:hover {
+    background-color: #218838;
+}
+
+/* ============================================
+   MODAL ADMIN
+   ============================================ */
+.modal-header {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-secondary) 100%);
+    color: white;
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    padding: 1.5rem;
+    border: none;
+}
+
+.modal-header .modal-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+    transition: all var(--transition-fast);
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #dee2e6;
+    padding: 1rem 2rem;
+    background-color: var(--admin-light);
+}
+
+/* ============================================
+   FORMULAIRES ADMIN
+   ============================================ */
+.admin-form .form-control {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+    transition: all var(--transition-normal);
+    font-size: 0.95rem;
+}
+
+.admin-form .form-control:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    transform: translateY(-2px);
+}
+
+.admin-form .form-label {
+    font-weight: 600;
+    color: var(--admin-dark);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.admin-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Inputs avec icônes */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+.input-with-icon .form-control {
+    padding-left: 3rem;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    font-size: 0.75em;
+    padding: 0.5em 0.85em;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+}
+
+.badge-success {
+    background-color: var(--admin-success);
+}
+
+.badge-danger {
+    background-color: var(--admin-danger);
+}
+
+.badge-warning {
+    background-color: var(--admin-warning);
+    color: #212529;
+}
+
+.badge-info {
+    background-color: var(--admin-info);
+}
+
+/* Badge avec point d'état */
+.badge-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ============================================
+   ALERTES PERSONNALISÉES
+   ============================================ */
+.alert-admin {
+    border: none;
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    animation: slideInRight var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.alert-admin::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: currentColor;
+}
+
+.alert-admin-success {
+    border-left-color: var(--admin-success);
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-admin-danger {
+    border-left-color: var(--admin-danger);
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-admin-warning {
+    border-left-color: var(--admin-warning);
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-admin-info {
+    border-left-color: var(--admin-info);
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Bouton de fermeture des alertes */
+.alert-admin .btn-close {
+    transition: transform var(--transition-fast);
+}
+
+.alert-admin .btn-close:hover {
+    transform: rotate(90deg);
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+.loading {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-top: 3px solid var(--admin-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-lg {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+}
+
+.loading-sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+@keyframes spin {
+    0% { 
+        transform: rotate(0deg);
+    }
+    100% { 
+        transform: rotate(360deg);
+    }
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+/* Skeleton loading */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+    border-radius: var(--border-radius-sm);
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.breadcrumb {
+    background: transparent;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: '›';
+    font-size: 1.2rem;
+    color: #6c757d;
+}
+
+.breadcrumb-item a {
+    color: var(--admin-primary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--admin-secondary);
+    text-decoration: underline;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.pagination {
+    gap: 0.5rem;
+}
+
+.page-item .page-link {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #dee2e6;
+    color: var(--admin-primary);
+    transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+.page-item .page-link:hover {
+    background-color: var(--admin-primary);
+    color: white;
+    border-color: var(--admin-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-item.active .page-link {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+    border-color: var(--admin-primary);
+}
+
+/* ============================================
+   DROPDOWN
+   ============================================ */
+.dropdown-menu {
+    border: none;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+    animation: fadeInDown var(--transition-fast);
+}
+
+.dropdown-item {
+    border-radius: var(--border-radius-sm);
+    padding: 0.5rem 1rem;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: var(--admin-primary);
+    padding-left: 1.5rem;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   UTILITAIRES
+   ============================================ */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hover-lift {
+    transition: transform var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 992px) {
+    .sidebar {
+        min-height: auto;
+    }
+    
+    .sidebar .nav-link {
+        padding: 12px 15px;
+    }
+    
+    .sidebar .nav-link:hover {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+    
+    .table {
+        font-size: 0.875rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .btn-action {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar .nav-link {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+    
+    .stat-card i {
+        font-size: 2rem;
+    }
+    
+    .admin-form .form-control {
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   DARK MODE (optionnel)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    .dark-mode {
+        --admin-light: #2d3748;
+        --admin-dark: #e2e8f0;
+        --admin-white: #1a202c;
+    }
+    
+    .dark-mode .stat-card {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .dark-mode .table {
+        color: #e2e8f0;
+    }
+    
+    .dark-mode .table th {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .dark-mode .table tbody tr:hover {
+        background-color: rgba(102, 126, 234, 0.2);
+    }
+}
+
+/* ============================================
+   ANIMATIONS D'ENTRÉE
+   ============================================ */
+.fade-in {
+    animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    animation: slideUp var(--transition-normal);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.scale-in {
+    animation: scaleIn var(--transition-normal);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
